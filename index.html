@@ -457,11 +457,11 @@
     {key:"evansville", label:"Evansville", club:"3rd Shot Pickleball"},
   ];
   // Weekly results and standings live here. Shape per region key:
-  // results: [{week:"Saturday, December 5, 2026", matches:[
-  //   {top:"H.S. North", bottom:"H.S. West", ev:{gd:[3,11], bd:[11,7], mx1:[6,11], mx2:[9,11], hb:null}}
-  // ]}]  (ev arrays are [topScore, bottomScore]; null = event did not finish -> shown as dnf)
-  // Standings are COMPUTED automatically from results: W/L from match outcomes, PW/PL by summing each side\u2019s game scores across all events, %W = PW/(PW+PL).
-  var DATA = {};
+    // results: [{week:"Saturday, December 5, 2026", matches:[
+    //   {top:"H.S. North", bottom:"H.S. West", ev:{mx1:[11,6], gs:[11,8], bd:[7,11], mx2:[11,9], bs:[11,4]}}
+    // ]}]  (ev arrays are [topScore, bottomScore]; event order: Mixed Doubles 1, Girls Singles, Boys Doubles, Mixed Doubles 2, Boys Singles; null = event not played -> shown as dnf)
+    // Standings are COMPUTED automatically from results: W/L from match outcomes, PW/PL by summing each side’s game scores across all events, %W = PW/(PW+PL).
+    var DATA = {};
 
   var pills = document.getElementById("region-pills");
   var panel = document.getElementById("score-panel");
@@ -471,7 +471,7 @@
     for (var i=0;i<REGIONS.length;i++) if (REGIONS[i].key===key) r=REGIONS[i];
     if (!r) return;
     var d = DATA[key] || {};
-    var EVS = [["gd","GD"],["bd","BD"],["mx1","Mx1"],["mx2","Mx2"],["hb","HB"]];
+    var EVS = [["mx1","MX1"],["gs","GS"],["bd","BD"],["mx2","MX2"],["bs","BS"]];
     // derive standings from results
     var tally = {}, order = [], played = [];
     function team(n){ if(!tally[n]){ tally[n]={team:n,w:0,l:0,pw:0,pl:0}; order.push(n); } return tally[n]; }
