@@ -471,7 +471,7 @@
     for (var i=0;i<REGIONS.length;i++) if (REGIONS[i].key===key) r=REGIONS[i];
     if (!r) return;
     var d = DATA[key] || {};
-    var EVS = [["mx1","MX1"],["gs","GS"],["bd","BD"],["mx2","MX2"],["bs","BS"]];
+    var EVS = [["mx1","MXD1"],["gs","GS"],["bd","BD"],["mx2","MXD2"],["bs","BS"]];
     // derive standings from results
     var tally = {}, order = [], played = [];
     function team(n){ if(!tally[n]){ tally[n]={team:n,w:0,l:0,pw:0,pl:0}; order.push(n); } return tally[n]; }
